@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Mare</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap");
+
+    :root {
+      --bg: #140e16;
+      --bg-soft: #25142c;
+      --card: rgba(255, 245, 248, 0.92);
+      --card-strong: #fff8fb;
+      --text: #38222f;
+      --muted: #765766;
+      --accent: #ff88b1;
+      --accent-deep: #d85387;
+      --accent-rose: #ffb3ce;
+      --border: rgba(255, 196, 220, 0.65);
+      --shadow: 0 25px 70px rgba(10, 2, 12, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 136, 177, 0.24), transparent 42%),
+        radial-gradient(circle at 82% 12%, rgba(255, 220, 235, 0.2), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(216, 83, 135, 0.28), transparent 45%),
+        linear-gradient(150deg, var(--bg) 0%, var(--bg-soft) 55%, #1d0f22 100%);
+      color: var(--text);
+      line-height: 1.7;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 20rem;
+      height: 20rem;
+      border-radius: 50%;
+      filter: blur(14px);
+      z-index: 0;
+      pointer-events: none;
+      animation: float 12s ease-in-out infinite;
+    }
+
+    body::before {
+      top: -8rem;
+      left: -6rem;
+      background: rgba(255, 145, 183, 0.23);
+    }
+
+    body::after {
+      bottom: -9rem;
+      right: -7rem;
+      background: rgba(255, 198, 224, 0.2);
+      animation-delay: -5s;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 2.7rem 1.25rem 3.3rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.2rem, 5.3vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0;
+      color: var(--card-strong);
+      text-shadow: 0 10px 26px rgba(255, 136, 177, 0.25);
+    }
+
+    header p {
+      margin: 0.7rem auto 0;
+      font-size: 0.97rem;
+      max-width: 28rem;
+      color: #f6d9e8;
+      opacity: 0.95;
+      font-style: italic;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      margin-top: 1rem;
+      color: var(--accent-rose);
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      width: 3.5rem;
+      background: linear-gradient(90deg, transparent, rgba(255, 179, 206, 0.85), transparent);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.55rem;
+      overflow-x: auto;
+      padding: 0.2rem 0.15rem 0.6rem;
+      margin-bottom: 1.35rem;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      backdrop-filter: blur(4px);
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      flex: 0 0 auto;
+      border: 1px solid rgba(255, 206, 226, 0.6);
+      background: rgba(255, 245, 249, 0.16);
+      color: #ffe7f2;
+      font-family: "Inter", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      padding: 0.58rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .tab:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 169, 199, 0.9);
+      background: rgba(255, 233, 243, 0.27);
+      box-shadow: 0 6px 20px rgba(255, 136, 177, 0.16);
+    }
+
+    .tab.active {
+      background: linear-gradient(130deg, #ff9ac0 0%, #d85387 100%);
+      border-color: rgba(255, 214, 230, 0.9);
+      color: #fff9fc;
+      box-shadow: 0 10px 24px rgba(216, 83, 135, 0.38);
+    }
+
+    .panel {
+      display: none;
+      background: linear-gradient(155deg, rgba(255, 249, 252, 0.97), rgba(255, 240, 248, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 1.2rem;
+      padding: 1.65rem 1.45rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      animation: fade 0.4s ease;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(125deg, rgba(255, 188, 214, 0.8), rgba(255, 255, 255, 0.2), rgba(216, 83, 135, 0.55));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .panel.active { display: block; }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(7px) scale(0.995); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, 12px, 0); }
+    }
+
+    .panel h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.5rem, 4.8vw, 1.95rem);
+      font-weight: 600;
+      color: var(--accent-deep);
+      margin: 0 0 0.95rem;
+      letter-spacing: 0.01em;
+    }
+
+    .panel p { margin: 0 0 1rem; }
+
+    .panel p:last-of-type { margin-bottom: 0; }
+
+    .photo {
+      width: 100%;
+      border-radius: 0.85rem;
+      margin: 0 0 1rem;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 8px 24px rgba(56, 34, 47, 0.16);
+    }
+
+    .sign {
+      margin-top: 1.25rem;
+      font-style: italic;
+      color: var(--muted);
+      text-align: right;
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #f1c2d7;
+      opacity: 0.95;
+    }
+
+    @media (max-width: 520px) {
+      .panel {
+        padding: 1.35rem 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>For Mare</h1>
+      <p>Open one when you need it. I'm always here.</p>
+      <div class="divider">♥ ♥ ♥</div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-panel="stressed" role="tab">Stressed</button>
+      <button class="tab" data-panel="miss" role="tab">Miss me</button>
+      <button class="tab" data-panel="sleep" role="tab">Can't sleep</button>
+      <button class="tab" data-panel="loved" role="tab">Feel loved</button>
+      <button class="tab" data-panel="finale" role="tab">All of them</button>
+    </div>
+
+    <article id="stressed" class="panel active" role="tabpanel">
+      <h2>Open when you're stressed</h2>
+      <!-- <img class="photo" src="mare-1.jpg" alt="Us on a good day" /> -->
+      <p>Mare,</p>
+      <p>I know your mind can get loud when everything piles up. You don't have to carry all of it tonight. You don't have to be perfect — you just have to be you, and that's already enough for me.</p>
+      <p>Remember when <!-- [one real memory] -->? You got through that. You're stronger and softer than you think, and I'm on your side — no lecture, no rush. Just breathe with me for a second.</p>
+      <p>If you want me, text me. I'll listen, or sit with you in silence. Whatever you need.</p>
+      <p class="sign">— always yours</p>
+    </article>
+
+    <article id="miss" class="panel" role="tabpanel">
+      <h2>Open when you miss me</h2>
+      <!-- <img class="photo" src="mare-2.jpg" alt="A moment I keep" /> -->
+      <p>Mare,</p>
+      <p>I miss you too. Right now I'd rather be nowhere special — just somewhere with you. <!-- [e.g. coffee, your laugh, the passenger seat] --></p>
+      <p>Distance is inconvenient, but you're not temporary to me. I choose you on the easy days and the ordinary ones. When I think about my future, you're in the quiet parts, not just the big moments.</p>
+      <p>Until I see you again: you're my person. That's not going anywhere.</p>
+      <p class="sign">— missing you</p>
+    </article>
+
+    <article id="sleep" class="panel" role="tabpanel">
+      <h2>Open when you can't sleep</h2>
+      <!-- <img class="photo" src="mare-3.jpg" alt="Something calm" /> -->
+      <p>Mare,</p>
+      <p>Hey, love. The world can wait until morning. Close your eyes and let your shoulders drop — you don't have to solve anything at 2 a.m.</p>
+      <p>Think of something small and good: <!-- [warm detail — her voice, a trip, inside joke] -->. I'm glad you exist. I'm glad it's you.</p>
+      <p>If you're still awake and you want company, I'm only a message away. Sweet dreams when they come. I'll be here in the morning.</p>
+      <p class="sign">— goodnight, Mare</p>
+    </article>
+
+    <article id="loved" class="panel" role="tabpanel">
+      <h2>Open when you forget how loved you are</h2>
+      <!-- <img class="photo" src="mare-4.jpg" alt="Why I'm proud of you" /> -->
+      <p>Mare,</p>
+      <p>In case no one said it clearly today: you are loved. Not for what you do for people — for who you are. The way you <!-- [real trait: care, laugh, listen, brighten a room] --> is something I notice every time.</p>
+      <p>I'm proud of you. I'm grateful for you. You make my life warmer just by being in it.</p>
+      <p>Read this again whenever you need to. It's true every time.</p>
+      <p class="sign">— yours, completely</p>
+    </article>
+
+    <article id="finale" class="panel" role="tabpanel">
+      <h2>Open when you've read them all</h2>
+      <!-- <img class="photo" src="mare-5.jpg" alt="Us" /> -->
+      <p>Mare,</p>
+      <p>I made this because I want you to feel held even when I'm not right beside you. You matter to me — not as an idea, but as you: your heart, your bad days, your laugh, all of it.</p>
+      <p>Thank you for being in my life. I don't take you for granted. <!-- [optional: one concrete plan — next date, trip, "when I see you I want to…"] --></p>
+      <p>I love you. However you say it back, or don't say it yet — I'm here, and I'm not going anywhere.</p>
+      <p class="sign">— with all of me</p>
+    </article>
+
+    <footer>made for you, Mare</footer>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const panels = document.querySelectorAll(".panel");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const id = tab.dataset.panel;
+
+        tabs.forEach((t) => t.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+
+        tab.classList.add("active");
+        document.getElementById(id).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
