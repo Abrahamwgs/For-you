@@ -1,520 +1,206 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>For Mare</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Love ❤️</title>
+
   <style>
-    @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap");
-
-    :root {
-      --bg: #140e16;
-      --bg-soft: #25142c;
-      --card: rgba(255, 245, 248, 0.92);
-      --card-strong: #fff8fb;
-      --text: #38222f;
-      --muted: #765766;
-      --accent: #ff88b1;
-      --accent-deep: #d85387;
-      --accent-rose: #ffb3ce;
-      --border: rgba(255, 196, 220, 0.65);
-      --shadow: 0 25px 70px rgba(10, 2, 12, 0.4);
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
     }
-
-    * { box-sizing: border-box; }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(255, 136, 177, 0.24), transparent 42%),
-        radial-gradient(circle at 82% 12%, rgba(255, 220, 235, 0.2), transparent 38%),
-        radial-gradient(circle at 50% 100%, rgba(216, 83, 135, 0.28), transparent 45%),
-        linear-gradient(150deg, var(--bg) 0%, var(--bg-soft) 55%, #1d0f22 100%);
-      color: var(--text);
-      line-height: 1.7;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    body::before,
-    body::after {
-      content: "";
-      position: fixed;
-      width: 20rem;
-      height: 20rem;
-      border-radius: 50%;
-      filter: blur(14px);
-      z-index: 0;
-      pointer-events: none;
-      animation: float 12s ease-in-out infinite;
-    }
-
-    body::before {
-      top: -8rem;
-      left: -6rem;
-      background: rgba(255, 145, 183, 0.23);
-    }
-
-    body::after {
-      bottom: -9rem;
-      right: -7rem;
-      background: rgba(255, 198, 224, 0.2);
-      animation-delay: -5s;
-    }
-
-    .wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 2.7rem 1.25rem 3.3rem;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-
-    header h1 {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(2.2rem, 5.3vw, 3.2rem);
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin: 0;
-      color: var(--card-strong);
-      text-shadow: 0 10px 26px rgba(255, 136, 177, 0.25);
-    }
-
-    header p {
-      margin: 0.7rem auto 0;
-      font-size: 0.97rem;
-      max-width: 28rem;
-      color: #f6d9e8;
-      opacity: 0.95;
-      font-style: italic;
-    }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.7rem;
-      margin-top: 1rem;
-      color: var(--accent-rose);
-      font-size: 0.95rem;
-      letter-spacing: 0.18em;
-    }
-
-    .divider::before,
-    .divider::after {
-      content: "";
-      height: 1px;
-      width: 3.5rem;
-      background: linear-gradient(90deg, transparent, rgba(255, 179, 206, 0.85), transparent);
-    }
-
-    .tabs {
-      display: flex;
-      gap: 0.55rem;
-      overflow-x: auto;
-      padding: 0.2rem 0.15rem 0.6rem;
-      margin-bottom: 1.35rem;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      backdrop-filter: blur(4px);
-    }
-
-    .tabs::-webkit-scrollbar { display: none; }
-
-    .tab {
-      flex: 0 0 auto;
-      border: 1px solid rgba(255, 206, 226, 0.6);
-      background: rgba(255, 245, 249, 0.16);
-      color: #ffe7f2;
-      font-family: "Inter", sans-serif;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      padding: 0.58rem 0.9rem;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .tab:hover {
-      transform: translateY(-1px);
-      border-color: rgba(255, 169, 199, 0.9);
-      background: rgba(255, 233, 243, 0.27);
-      box-shadow: 0 6px 20px rgba(255, 136, 177, 0.16);
-    }
-
-    .tab.active {
-      background: linear-gradient(130deg, #ff9ac0 0%, #d85387 100%);
-      border-color: rgba(255, 214, 230, 0.9);
-      color: #fff9fc;
-      box-shadow: 0 10px 24px rgba(216, 83, 135, 0.38);
-    }
-
-    .panel {
-      display: none;
-      background: linear-gradient(155deg, rgba(255, 249, 252, 0.97), rgba(255, 240, 248, 0.92));
-      border: 1px solid var(--border);
-      border-radius: 1.2rem;
-      padding: 1.65rem 1.45rem;
-      box-shadow: var(--shadow);
-      position: relative;
       overflow: hidden;
-      animation: fade 0.4s ease;
+      background: #000;
+      color: white;
     }
 
-    .panel::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(125deg, rgba(255, 188, 214, 0.8), rgba(255, 255, 255, 0.2), rgba(216, 83, 135, 0.55));
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-    }
-
-    .panel.active { display: block; }
-
-    @keyframes fade {
-      from { opacity: 0; transform: translateY(7px) scale(0.995); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, 12px, 0); }
-    }
-
-    .panel h2 {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(1.5rem, 4.8vw, 1.95rem);
-      font-weight: 600;
-      color: var(--accent-deep);
-      margin: 0 0 0.95rem;
-      letter-spacing: 0.01em;
-    }
-
-    .panel p { margin: 0 0 1rem; }
-
-    .panel p:last-of-type { margin-bottom: 0; }
-
-    .photo {
-      width: 100%;
-      border-radius: 0.85rem;
-      margin: 0 0 1rem;
-      border: 1px solid var(--border);
-      display: block;
-      box-shadow: 0 8px 24px rgba(56, 34, 47, 0.16);
-    }
-
-    .sign {
-      margin-top: 1.25rem;
-      font-style: italic;
-      color: var(--muted);
-      text-align: right;
-      font-weight: 500;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 2rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: #f1c2d7;
-      opacity: 0.95;
-    }
-
-    .letter-screen {
+    canvas {
       position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(255, 136, 177, 0.3), transparent 50%),
-        radial-gradient(circle at 70% 75%, rgba(216, 83, 135, 0.25), transparent 45%),
-        linear-gradient(150deg, var(--bg) 0%, var(--bg-soft) 100%);
-      animation: letterBg 1.2s ease;
+      top: 0;
+      left: 0;
+      z-index: 1;
     }
 
-    .letter-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
-    }
-
-    .letter-card {
-      max-width: 420px;
-      width: 100%;
-      background: linear-gradient(160deg, #fff9fc 0%, #fff0f6 100%);
-      border: 1px solid var(--border);
-      border-radius: 1.25rem;
-      padding: 2rem 1.75rem 1.75rem;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
-      animation: letterIn 0.9s ease 0.15s both;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
-    .letter-card .label {
+    .overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
       text-align: center;
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent-deep);
-      margin-bottom: 0.5rem;
+      z-index: 2;
+      width: 90%;
     }
 
-    .letter-card h1 {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(1.9rem, 5vw, 2.4rem);
-      font-weight: 600;
-      text-align: center;
-      color: var(--accent-deep);
-      margin: 0 0 1.25rem;
-      line-height: 1.2;
+    h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      text-shadow: 0 0 20px rgba(255,255,255,0.8);
+      animation: glow 2s infinite alternate;
     }
 
-    .letter-card .body {
-      font-size: 0.95rem;
-      color: var(--text);
-      margin-bottom: 1.25rem;
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      line-height: 1.8;
+      color: #ddd;
     }
 
-    .letter-card .body p {
-      margin: 0 0 0.9rem;
-    }
-
-    .letter-card .body p:last-child {
-      margin-bottom: 0;
-    }
-
-    .letter-guide {
-      background: rgba(255, 179, 206, 0.2);
-      border: 1px solid rgba(216, 83, 135, 0.25);
-      border-radius: 0.75rem;
-      padding: 1rem 1.1rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 1.35rem;
-      line-height: 1.55;
-    }
-
-    .letter-guide strong {
-      color: var(--accent-deep);
-      font-weight: 600;
-    }
-
-    .open-btn {
-      display: block;
-      width: 100%;
+    button {
+      padding: 15px 35px;
       border: none;
-      border-radius: 999px;
-      padding: 0.85rem 1.25rem;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
+      border-radius: 50px;
+      background: linear-gradient(45deg, #ff4d6d, #ff758f);
+      color: white;
+      font-size: 1rem;
       cursor: pointer;
-      color: #fff9fc;
-      background: linear-gradient(130deg, #ff9ac0 0%, #d85387 100%);
-      box-shadow: 0 12px 28px rgba(216, 83, 135, 0.4);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: 0.3s ease;
+      box-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
     }
 
-    .open-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 34px rgba(216, 83, 135, 0.48);
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 40px rgba(255, 77, 109, 1);
     }
 
-    .main-content {
+    .message {
+      margin-top: 25px;
+      font-size: 1.5rem;
       opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.6s ease 0.1s, transform 0.6s ease 0.1s;
+      transition: 1s ease;
+      color: #fff;
     }
 
-    .main-content.visible {
+    .show {
       opacity: 1;
-      transform: translateY(0);
     }
 
-    .call-box {
-      margin: 1.1rem 0 0;
-      padding: 1rem 1.1rem;
-      text-align: center;
-      background: linear-gradient(135deg, rgba(255, 154, 192, 0.15), rgba(216, 83, 135, 0.1));
-      border: 1px solid rgba(216, 83, 135, 0.3);
-      border-radius: 0.85rem;
-      font-size: 0.92rem;
-    }
-
-    .call-box a {
-      display: inline-block;
-      margin-top: 0.35rem;
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--accent-deep);
-      text-decoration: none;
-      letter-spacing: 0.02em;
-    }
-
-    .call-box a:hover {
-      text-decoration: underline;
-    }
-
-    @keyframes letterIn {
-      from { opacity: 0; transform: translateY(20px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes letterBg {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @media (max-width: 520px) {
-      .panel {
-        padding: 1.35rem 1.15rem;
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #fff;
+      }
+      to {
+        text-shadow: 0 0 30px #ff4d6d;
       }
     }
   </style>
 </head>
 <body>
-  <div class="letter-screen" id="letter-screen" aria-hidden="false">
-    <div class="letter-card">
-      <p class="label">A love letter for you</p>
-      <h1>My dearest Mare</h1>
-      <div class="body">
-        <p>I made this little place on the internet because I needed you to know something simple and true: I love you. Not in a vague way — in the way that notices your voice, misses you when the day is ordinary, and feels lucky that it's you.</p>
-        <p>You are my favorite person. The one I think about when something good happens, and the one I want beside me when life gets heavy. Loving you isn't something I have to try at; it's just who I am when you're in my life.</p>
-        <p>Inside, I left you a few letters for the moments that are hard or quiet. Read them when you need to feel me close. I'm not going anywhere.</p>
-      </div>
-      <p class="letter-guide">
-        <strong>When to open them:</strong><br>
-        Stressed — when everything feels like too much.<br>
-        Miss me — when you wish I were there (call me).<br>
-        Can't sleep — when your mind won't rest.<br>
-        Feel loved — when you forget how much you mean to me.<br>
-        All of them — when you've read the rest and want the whole picture.
-      </p>
-      <button type="button" class="open-btn" id="open-letters">Open your letters ♥</button>
+
+  <div class="overlay">
+    <h1>Hey Beautiful ❤️</h1>
+
+    <p>
+      I wanted to build something special for you.<br>
+      Not just words... but code written with love.
+    </p>
+
+    <button onclick="showLove()">Click Me</button>
+
+    <div class="message" id="message">
+      You are my favorite Person 🌹
     </div>
   </div>
 
-  <div class="wrap main-content" id="main-content" aria-hidden="true">
-    <header>
-      <h1>For Mare</h1>
-      <p>Open one when you need it. I'm always here.</p>
-      <div class="divider">♥ ♥ ♥</div>
-    </header>
-
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-panel="stressed" role="tab">Stressed</button>
-      <button class="tab" data-panel="miss" role="tab">Miss me</button>
-      <button class="tab" data-panel="sleep" role="tab">Can't sleep</button>
-      <button class="tab" data-panel="loved" role="tab">Feel loved</button>
-      <button class="tab" data-panel="finale" role="tab">All of them</button>
-    </div>
-
-    <article id="stressed" class="panel active" role="tabpanel">
-      <h2>Open when you're stressed</h2>
-      <!-- <img class="photo" src="mare-1.jpg" alt="Us on a good day" /> -->
-      <p>Mare,</p>
-      <p>I know your mind can get loud when everything piles up. You don't have to carry all of it tonight. You don't have to be perfect — you just have to be you, and that's already enough for me.</p>
-      <p>Remember when <!-- [one real memory] -->? You got through that. You're stronger and softer than you think, and I'm on your side — no lecture, no rush. Just breathe with me for a second.</p>
-      <p>If you want me, text me. I'll listen, or sit with you in silence. Whatever you need.</p>
-      <p class="sign">— always yours</p>
-    </article>
-
-    <article id="miss" class="panel" role="tabpanel">
-      <h2>Open when you miss me</h2>
-      <!-- <img class="photo" src="mare-2.jpg" alt="A moment I keep" /> -->
-      <p>Mare,</p>
-      <p>I miss you too. Right now I'd rather be nowhere special — just somewhere with you. <!-- [e.g. coffee, your laugh, the passenger seat] --></p>
-      <p>Distance is inconvenient, but you're not temporary to me. I choose you on the easy days and the ordinary ones. When I think about my future, you're in the quiet parts, not just the big moments.</p>
-      <p>Until I see you again: you're my person. That's not going anywhere.</p>
-      <p class="call-box">
-        When you miss me, call me — I want to hear your voice.<br>
-        <a href="tel:+251948841970">+251 948 841 970</a>
-      </p>
-      <p class="sign">— missing you</p>
-    </article>
-
-    <article id="sleep" class="panel" role="tabpanel">
-      <h2>Open when you can't sleep</h2>
-      <!-- <img class="photo" src="mare-3.jpg" alt="Something calm" /> -->
-      <p>Mare,</p>
-      <p>Hey, love. The world can wait until morning. Close your eyes and let your shoulders drop — you don't have to solve anything at 2 a.m.</p>
-      <p>Think of something small and good: <!-- [warm detail — her voice, a trip, inside joke] -->. I'm glad you exist. I'm glad it's you.</p>
-      <p>If you're still awake and you want company, I'm only a message away. Sweet dreams when they come. I'll be here in the morning.</p>
-      <p class="sign">— goodnight, Mare</p>
-    </article>
-
-    <article id="loved" class="panel" role="tabpanel">
-      <h2>Open when you forget how loved you are</h2>
-      <!-- <img class="photo" src="mare-4.jpg" alt="Why I'm proud of you" /> -->
-      <p>Mare,</p>
-      <p>In case no one said it clearly today: you are loved. Not for what you do for people — for who you are. The way you <!-- [real trait: care, laugh, listen, brighten a room] --> is something I notice every time.</p>
-      <p>I'm proud of you. I'm grateful for you. You make my life warmer just by being in it.</p>
-      <p>Read this again whenever you need to. It's true every time.</p>
-      <p class="sign">— yours, completely</p>
-    </article>
-
-    <article id="finale" class="panel" role="tabpanel">
-      <h2>Open when you've read them all</h2>
-      <!-- <img class="photo" src="mare-5.jpg" alt="Us" /> -->
-      <p>Mare,</p>
-      <p>I made this because I want you to feel held even when I'm not right beside you. You matter to me — not as an idea, but as you: your heart, your bad days, your laugh, all of it.</p>
-      <p>Thank you for being in my life. I don't take you for granted. <!-- [optional: one concrete plan — next date, trip, "when I see you I want to…"] --></p>
-      <p>I love you. However you say it back, or don't say it yet — I'm here, and I'm not going anywhere.</p>
-      <p class="sign">— with all of me</p>
-    </article>
-
-    <footer>made for you, Mare</footer>
-  </div>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 
   <script>
-    const letterScreen = document.getElementById("letter-screen");
-    const mainContent = document.getElementById("main-content");
-    const openLettersBtn = document.getElementById("open-letters");
+    // Scene
+    const scene = new THREE.Scene();
 
-    openLettersBtn.addEventListener("click", () => {
-      letterScreen.classList.add("hidden");
-      letterScreen.setAttribute("aria-hidden", "true");
-      mainContent.classList.add("visible");
-      mainContent.setAttribute("aria-hidden", "false");
-    });
+    // Camera
+    const camera = new THREE.PerspectiveCamera(
+      75,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      1000
+    );
 
-    const tabs = document.querySelectorAll(".tab");
-    const panels = document.querySelectorAll(".panel");
+    camera.position.z = 30;
 
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const id = tab.dataset.panel;
+    // Renderer
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
 
-        tabs.forEach((t) => t.classList.remove("active"));
-        panels.forEach((p) => p.classList.remove("active"));
+    // Hearts
+    const hearts = [];
 
-        tab.classList.add("active");
-        document.getElementById(id).classList.add("active");
+    function createHeart() {
+      const shape = new THREE.Shape();
+
+      shape.moveTo(0, 0);
+      shape.bezierCurveTo(0, 0, -1, -1, -2, 0);
+      shape.bezierCurveTo(-4, 2, -2, 5, 0, 7);
+      shape.bezierCurveTo(2, 5, 4, 2, 2, 0);
+      shape.bezierCurveTo(1, -1, 0, 0, 0, 0);
+
+      const geometry = new THREE.ShapeGeometry(shape);
+
+      const material = new THREE.MeshBasicMaterial({
+        color: 0xff4d6d,
+        side: THREE.DoubleSide
       });
+
+      const heart = new THREE.Mesh(geometry, material);
+
+      heart.position.x = (Math.random() - 0.5) * 60;
+      heart.position.y = (Math.random() - 0.5) * 60;
+      heart.position.z = (Math.random() - 0.5) * 60;
+
+      const scale = Math.random() * 0.5 + 0.2;
+      heart.scale.set(scale, scale, scale);
+
+      scene.add(heart);
+      hearts.push(heart);
+    }
+
+    for (let i = 0; i < 200; i++) {
+      createHeart();
+    }
+
+    // Animation
+    function animate() {
+      requestAnimationFrame(animate);
+
+      hearts.forEach((heart, index) => {
+        heart.rotation.z += 0.01;
+        heart.position.y += 0.02;
+
+        if (heart.position.y > 40) {
+          heart.position.y = -40;
+        }
+      });
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // Resize
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
     });
+
+    // Button Action
+    function showLove() {
+      document.getElementById('message').classList.add('show');
+
+      // Burst hearts
+      for (let i = 0; i < 50; i++) {
+        createHeart();
+      }
+    }
   </script>
+
 </body>
 </html>
+```
+
