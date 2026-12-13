@@ -147,6 +147,58 @@
       to { transform: translate(var(--drift), 110svh) rotate(540deg); }
     }
 
+    /* roses */
+    .corner {
+      position: absolute;
+      width: min(48vw, 280px);
+      aspect-ratio: 1;
+      pointer-events: none;
+    }
+
+    .corner.tl { top: -24px; left: -24px; }
+    .corner.br { bottom: -24px; right: -24px; transform: rotate(180deg); }
+
+    /* stems point into the corner, blooms fan out toward the page */
+    .corner img { position: absolute; width: 40%; }
+    .corner img:nth-child(1) { left: 46%; top: -6%; transform: rotate(168deg); }
+    .corner img:nth-child(2) { left: -6%; top: 44%; transform: rotate(102deg); }
+    .corner img:nth-child(3) { left: 18%; top: 16%; width: 50%; transform: rotate(135deg); }
+    .corner img:nth-child(4) { left: 52%; top: 30%; width: 30%; transform: rotate(150deg); }
+    .corner img:nth-child(5) { left: 28%; top: 52%; width: 30%; transform: rotate(118deg); }
+
+    .garden {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .garden img { position: absolute; opacity: 0.07; }
+
+    .rain {
+      position: fixed;
+      top: -60px;
+      width: 34px;
+      z-index: 20;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    .bouquet {
+      position: relative;
+      height: 150px;
+      width: 220px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .bouquet img { position: absolute; bottom: 0; left: 50%; width: 78px; margin-left: -39px; transform-origin: 50% 100%; }
+    .bouquet img:nth-child(1) { transform: rotate(-38deg); }
+    .bouquet img:nth-child(2) { transform: rotate(-18deg) translateY(-12px); }
+    .bouquet img:nth-child(3) { transform: rotate(18deg) translateY(-12px); }
+    .bouquet img:nth-child(4) { transform: rotate(38deg); }
+    .bouquet img:nth-child(5) { transform: translateY(-22px) scale(1.12); }
+
     /* ---------- letter ---------- */
     main {
       position: relative;
@@ -157,6 +209,14 @@
     }
 
     section.block { padding: 5rem 0 2rem; }
+
+    section.block::before {
+      content: "";
+      display: block;
+      height: 48px;
+      margin-bottom: 1.75rem;
+      background: url(rose.svg) center / contain no-repeat;
+    }
 
     h2 {
       font-size: clamp(2rem, 7vw, 2.8rem);
@@ -186,6 +246,16 @@
 
     .names li:last-child { border-bottom: 1px solid rgba(58, 29, 36, 0.12); }
 
+    .names b::before {
+      content: "";
+      display: inline-block;
+      width: 0.9em;
+      height: 1.1em;
+      margin-right: 0.45rem;
+      vertical-align: -0.15em;
+      background: url(rose.svg) center / contain no-repeat;
+    }
+
     .names b {
       font-weight: 500;
       font-size: 1.35rem;
@@ -209,7 +279,7 @@
     }
 
     .cards li {
-      background: #fff;
+      background: #fff url(rose.svg) no-repeat right 1.1rem top 1.1rem / 30px 36px;
       border-radius: 1.1rem;
       padding: 1.6rem 1.4rem 1.5rem;
       box-shadow: 0 1px 0 rgba(58, 29, 36, 0.05), 0 12px 30px rgba(58, 29, 36, 0.07);
@@ -253,11 +323,44 @@
     }
 
     input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
       width: 100%;
-      accent-color: var(--rose);
-      height: 2rem;
+      height: 3rem;
+      background: transparent;
       cursor: pointer;
     }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blush), var(--rose));
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blush), var(--rose));
+    }
+
+    /* the thumb is a rose */
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 38px;
+      height: 46px;
+      margin-top: -22px;
+      border: none;
+      background: url(rose.svg) center / contain no-repeat;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 38px;
+      height: 46px;
+      border: none;
+      background: url(rose.svg) center / contain no-repeat;
+    }
+
+    input[type="range"]:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; border-radius: 8px; }
 
     #like-label {
       font-size: clamp(1.7rem, 6vw, 2.2rem);
@@ -340,7 +443,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .cover::after, .petal, .player.playing .disc { animation: none; }
-      .petal { display: none; }
+      .petal, .rain { display: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
@@ -349,7 +452,11 @@
   <!-- shortcut: needs Ordinary.mp3 next to this file; without it the button does nothing -->
   <audio id="song" src="Ordinary.mp3" loop preload="none"></audio>
 
+  <div class="garden" id="garden" aria-hidden="true"></div>
+
   <header class="cover" id="cover">
+    <div class="corner tl" aria-hidden="true"><img src="rose.svg" alt="" /><img src="rose.svg" alt="" /><img src="rose.svg" alt="" /><img src="rose.svg" alt="" /><img src="rose.svg" alt="" /></div>
+    <div class="corner br" aria-hidden="true"><img src="rose.svg" alt="" /><img src="rose.svg" alt="" /><img src="rose.svg" alt="" /><img src="rose.svg" alt="" /><img src="rose.svg" alt="" /></div>
     <p class="kicker">a small website for one person</p>
     <p class="for hand">for</p>
     <h1>Besawit<span>.</span></h1>
@@ -396,6 +503,7 @@
     </section>
 
     <section class="end">
+      <div class="bouquet reveal" aria-hidden="true"><img src="rose.svg" alt="" /><img src="rose.svg" alt="" /><img src="rose.svg" alt="" /><img src="rose.svg" alt="" /><img src="rose.svg" alt="" /></div>
       <p class="big hand reveal">Nothing about you is ordinary, Mare.</p>
       <p class="sign reveal">— from the one who keeps finding new things to adore about you</p>
     </section>
@@ -420,7 +528,36 @@
       p.style.animationDuration = 7 + Math.random() * 7 + "s";
       p.style.animationDelay = -Math.random() * 14 + "s";
       p.style.transform = `scale(${0.6 + Math.random() * 0.7})`;
+      p.style.background = ["#c8364f", "#a5203a", "#d9475f", "#f2cfcd"][i % 4];
       cover.appendChild(p);
+    }
+
+    // faint roses scattered behind everything
+    const garden = document.getElementById("garden");
+    for (let i = 0; i < 22; i++) {
+      const r = document.createElement("img");
+      r.src = "rose.svg";
+      r.alt = "";
+      r.style.left = Math.random() * 100 + "%";
+      r.style.top = Math.random() * 100 + "%";
+      r.style.width = 36 + Math.random() * 60 + "px";
+      r.style.transform = `translate(-50%, -50%) rotate(${Math.random() * 80 - 40}deg)`;
+      garden.appendChild(r);
+    }
+
+    function roseRain() {
+      for (let i = 0; i < 30; i++) {
+        const r = document.createElement("img");
+        r.src = "rose.svg";
+        r.alt = "";
+        r.className = "rain";
+        r.style.left = Math.random() * 100 + "vw";
+        r.style.setProperty("--drift", (Math.random() * 160 - 80) + "px");
+        r.style.animationDuration = 2.5 + Math.random() * 2.5 + "s";
+        r.style.animationDelay = Math.random() * 1.2 + "s";
+        r.addEventListener("animationend", () => r.remove());
+        document.body.appendChild(r);
+      }
     }
 
     function setPlaying(on) {
@@ -470,6 +607,7 @@
     like.addEventListener("input", () => {
       const v = Number(like.value);
       likeLabel.textContent = LEVELS.filter(([min]) => v >= min).pop()[1];
+      if (v === 100 && !likeLabel.classList.contains("max")) roseRain();
       likeLabel.classList.toggle("max", v === 100);
     });
   </script>
