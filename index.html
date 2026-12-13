@@ -348,8 +348,8 @@
   </style>
 </head>
 <body>
-  <!-- shortcut: needs ordinary.mp3 next to this file; without it the player just hides -->
-  <audio id="song" src="ordinary.mp3" loop preload="none"></audio>
+  <!-- shortcut: needs Ordinary.mp3 next to this file; without it the player just hides -->
+  <audio id="song" src="Ordinary.mp3" loop preload="none"></audio>
 
   <header class="cover" id="cover">
     <p class="kicker">a small website for one person</p>
@@ -434,7 +434,7 @@
       song.play().then(() => {
         player.hidden = false;
         setPlaying(true);
-      }).catch(() => {}); // no ordinary.mp3 yet (or blocked): page still works, just silent
+      }).catch(() => {}); // no Ordinary.mp3 yet (or blocked): page still works, just silent
     }
 
     document.getElementById("open").addEventListener("click", () => {
