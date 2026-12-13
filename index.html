@@ -318,8 +318,6 @@
       box-shadow: 0 8px 24px rgba(58, 29, 36, 0.12);
     }
 
-    .player[hidden] { display: none; }
-
     .player .disc {
       width: 1.9rem;
       height: 1.9rem;
@@ -331,9 +329,9 @@
       font-size: 0.7rem;
     }
 
-    .player.playing .disc { animation: spin 3s linear infinite; }
+    .player.playing .disc { animation: pulse 1.6s ease-in-out infinite; }
 
-    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(200, 71, 93, 0.2); } }
 
     @media (max-width: 480px) {
       .names li { grid-template-columns: 1fr; gap: 0.2rem; }
@@ -348,7 +346,7 @@
   </style>
 </head>
 <body>
-  <!-- shortcut: needs Ordinary.mp3 next to this file; without it the player just hides -->
+  <!-- shortcut: needs Ordinary.mp3 next to this file; without it the button does nothing -->
   <audio id="song" src="Ordinary.mp3" loop preload="none"></audio>
 
   <header class="cover" id="cover">
@@ -403,9 +401,9 @@
     </section>
   </main>
 
-  <button type="button" class="player" id="player" hidden aria-label="Pause the song">
-    <span class="disc" aria-hidden="true">♪</span>
-    <span>Ordinary</span>
+  <button type="button" class="player" id="player" aria-label="Play the song">
+    <span class="disc" id="disc" aria-hidden="true">▶</span>
+    <span id="player-text">Play our song</span>
   </button>
 
   <script>
@@ -428,14 +426,17 @@
     function setPlaying(on) {
       player.classList.toggle("playing", on);
       player.setAttribute("aria-label", on ? "Pause the song" : "Play the song");
+      document.getElementById("disc").textContent = on ? "❚❚" : "▶";
+      document.getElementById("player-text").textContent = on ? "Ordinary" : "Play our song";
     }
 
     function playSong() {
-      song.play().then(() => {
-        player.hidden = false;
-        setPlaying(true);
-      }).catch(() => {}); // no Ordinary.mp3 yet (or blocked): page still works, just silent
+      song.play().catch(() => {}); // no Ordinary.mp3 (or blocked): page still works, just silent
     }
+
+    // follow the real state, so pausing from the phone's lock screen updates the button too
+    song.addEventListener("play", () => setPlaying(true));
+    song.addEventListener("pause", () => setPlaying(false));
 
     document.getElementById("open").addEventListener("click", () => {
       playSong();
@@ -444,7 +445,7 @@
 
     player.addEventListener("click", () => {
       if (song.paused) playSong();
-      else { song.pause(); setPlaying(false); }
+      else song.pause();
     });
 
     // reveal on scroll
