@@ -3,509 +3,473 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0a0508" />
-  <title>For Besawit ♥</title>
+  <meta name="theme-color" content="#fbf3ec" />
+  <title>For Besawit ✿</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Outfit:wght@300;400;500&family=Noto+Serif+Ethiopic:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Caveat:wght@500;700&family=Noto+Serif+Ethiopic:wght@400&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --paper: #fbf3ec;
+      --paper-2: #f5e6dc;
+      --ink: #3a1d24;
+      --ink-soft: #7a5a5f;
+      --rose: #c8475d;
+      --blush: #f2cfcd;
+      --gold: #c99a5b;
     }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     body {
-      overflow: hidden;
-      background: #0a0508;
-      color: #fff;
-      font-family: "Outfit", system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Fraunces", Georgia, serif;
       font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
     }
 
-    canvas {
+    /* faint paper grain */
+    body::before {
+      content: "";
       position: fixed;
       inset: 0;
-      z-index: 1;
-      touch-action: none;
-    }
-
-    .vignette {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
       pointer-events: none;
-      background: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 30%, rgba(10, 5, 8, 0.65) 100%);
+      z-index: 0;
+      opacity: 0.35;
+      background-image: radial-gradient(rgba(58, 29, 36, 0.08) 1px, transparent 1px);
+      background-size: 4px 4px;
     }
 
-    .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 3;
-      display: flex;
-      padding: 1.5rem;
-      overflow-y: auto;
-    }
+    .hand { font-family: "Caveat", cursive; }
+    .am { font-family: "Noto Serif Ethiopic", serif; }
 
-    .card {
-      margin: auto; /* centers, but stays scrollable on short phones */
-      text-align: center;
-      max-width: 420px;
-      width: 100%;
-      padding: 2.25rem 1.75rem;
-      background: rgba(20, 8, 14, 0.55);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 120, 150, 0.2);
-      border-radius: 1.25rem;
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.5),
-        0 0 0 1px rgba(255, 255, 255, 0.04) inset;
-      animation: cardIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @keyframes cardIn {
-      from { opacity: 0; transform: translateY(16px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .eyebrow {
-      font-size: 0.68rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: rgba(255, 180, 200, 0.7);
-      margin-bottom: 0.75rem;
-    }
-
-    h1 {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(2.4rem, 8vw, 3.2rem);
-      font-weight: 500;
-      line-height: 1.15;
-      margin-bottom: 0.35rem;
-      background: linear-gradient(135deg, #fff 0%, #ffb3c6 50%, #ff6b8a 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: titleGlow 3s ease-in-out infinite alternate;
-    }
-
-    @keyframes titleGlow {
-      from { filter: drop-shadow(0 0 12px rgba(255, 107, 138, 0.3)); }
-      to { filter: drop-shadow(0 0 22px rgba(255, 107, 138, 0.55)); }
-    }
-
-    .nick {
-      font-family: "Cormorant Garamond", serif;
-      font-style: italic;
-      font-size: 1.35rem;
-      color: rgba(255, 200, 215, 0.9);
-      margin-bottom: 1.1rem;
-    }
-
-    #nick {
-      display: inline-block;
-      color: #ff8fa3;
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-
-    #nick.out {
-      opacity: 0;
-      transform: translateY(-6px);
-    }
-
-    .names {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.45rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .chip {
-      font-family: inherit;
-      font-size: 0.82rem;
-      color: rgba(255, 225, 232, 0.9);
-      background: rgba(255, 77, 109, 0.08);
-      border: 1px solid rgba(255, 150, 170, 0.3);
-      border-radius: 999px;
-      padding: 0.4rem 0.85rem;
-      cursor: pointer;
-      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-    }
-
-    .chip:hover, .chip[aria-pressed="true"] {
-      background: rgba(255, 77, 109, 0.25);
-      border-color: rgba(255, 150, 170, 0.7);
-      transform: translateY(-1px);
-    }
-
-    .chip .am {
-      font-family: "Noto Serif Ethiopic", serif;
-      opacity: 0.75;
-      margin-left: 0.3rem;
-    }
-
-    .name-note {
-      font-family: "Cormorant Garamond", serif;
-      font-style: italic;
-      font-size: 1.05rem;
-      line-height: 1.5;
-      color: rgba(255, 220, 230, 0.85);
-      min-height: 3.2rem;
-      margin-bottom: 1.25rem;
-      transition: opacity 0.4s ease;
-    }
-
-    .sub {
-      font-family: "Cormorant Garamond", serif;
-      font-style: italic;
-      font-size: 1.1rem;
-      line-height: 1.65;
-      color: rgba(255, 220, 230, 0.85);
-      margin-bottom: 1.75rem;
-    }
-
-    .actions {
+    /* ---------- cover ---------- */
+    .cover {
+      position: relative;
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      justify-content: center;
       align-items: center;
-    }
-
-    .btn {
-      position: relative;
-      padding: 0.9rem 2rem;
-      border: none;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      color: #fff;
-      background: linear-gradient(135deg, #ff4d6d 0%, #c9184a 100%);
-      box-shadow: 0 8px 28px rgba(255, 77, 109, 0.45);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      text-align: center;
+      padding: 2rem 1.5rem;
       overflow: hidden;
     }
 
-    .btn::after {
+    .cover::after {
       content: "";
       position: absolute;
-      inset: 0;
-      background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.2) 50%, transparent 60%);
-      transform: translateX(-100%);
-      transition: transform 0.5s ease;
+      width: min(80vw, 560px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--blush) 0%, transparent 70%);
+      z-index: -1;
+      animation: breathe 6s ease-in-out infinite alternate;
     }
 
-    .btn:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 12px 36px rgba(255, 77, 109, 0.6);
+    @keyframes breathe {
+      from { transform: scale(0.92); opacity: 0.7; }
+      to { transform: scale(1.05); opacity: 1; }
     }
 
-    .btn:hover::after {
-      transform: translateX(100%);
+    .kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 1.25rem;
     }
 
-    .btn:active {
-      transform: translateY(0) scale(0.98);
+    .cover h1 {
+      font-size: clamp(3.5rem, 16vw, 7.5rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1;
+      letter-spacing: -0.02em;
     }
 
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: default;
-      transform: none;
+    .cover h1 span { color: var(--rose); }
+
+    .cover .for {
+      font-size: clamp(1.8rem, 6vw, 2.4rem);
+      color: var(--rose);
+      transform: rotate(-4deg);
+      margin-bottom: -0.4rem;
     }
 
-    .btn-ghost {
-      background: transparent;
-      border: 1px solid rgba(255, 150, 170, 0.35);
-      box-shadow: none;
-      font-size: 0.8rem;
-      padding: 0.65rem 1.25rem;
-      text-transform: none;
-      letter-spacing: 0.02em;
+    .lede {
+      max-width: 26rem;
+      margin: 1.5rem auto 2.25rem;
+      font-size: 1.15rem;
+      color: var(--ink-soft);
     }
 
-    .btn-ghost:hover {
-      background: rgba(255, 77, 109, 0.12);
-      box-shadow: none;
+    .open {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--paper);
+      background: var(--ink);
+      border: none;
+      border-radius: 999px;
+      padding: 1rem 2.1rem;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(58, 29, 36, 0.25);
+      transition: transform 0.25s ease, background 0.25s ease;
     }
 
-    .message {
-      margin-top: 1.5rem;
-      min-height: 4.5rem;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
+    .open:hover { transform: translateY(-2px); background: var(--rose); }
+
+    .sound {
+      margin-top: 0.9rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
     }
 
-    .message.show {
-      opacity: 1;
-      transform: translateY(0);
+    /* falling petals */
+    .petal {
+      position: absolute;
+      top: -40px;
+      width: 14px;
+      height: 18px;
+      background: var(--blush);
+      border-radius: 80% 0 80% 0;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: fall linear infinite;
     }
 
-    .message p {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(1.25rem, 4vw, 1.5rem);
-      line-height: 1.5;
-      color: #fff;
+    @keyframes fall {
+      to { transform: translate(var(--drift), 110svh) rotate(540deg); }
+    }
+
+    /* ---------- letter ---------- */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 0 1.5rem 6rem;
+    }
+
+    section.block { padding: 5rem 0 2rem; }
+
+    h2 {
+      font-size: clamp(2rem, 7vw, 2.8rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.15;
       margin-bottom: 0.5rem;
     }
 
-    .message .sign {
-      font-family: "Outfit", sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: rgba(255, 180, 200, 0.6);
-      margin-top: 0.75rem;
+    .note {
+      font-size: 1.5rem;
+      color: var(--rose);
+      margin-bottom: 2.25rem;
     }
 
-    .hint {
-      margin-top: 1.25rem;
-      font-size: 0.72rem;
-      color: rgba(255, 255, 255, 0.3);
-      letter-spacing: 0.05em;
+    /* names list */
+    .names { list-style: none; }
+
+    .names li {
+      display: grid;
+      grid-template-columns: 8.5rem 1fr;
+      gap: 1rem;
+      padding: 1.1rem 0;
+      border-top: 1px solid rgba(58, 29, 36, 0.12);
+      align-items: baseline;
+    }
+
+    .names li:last-child { border-bottom: 1px solid rgba(58, 29, 36, 0.12); }
+
+    .names b {
+      font-weight: 500;
+      font-size: 1.35rem;
+    }
+
+    .names b .am {
+      display: block;
+      font-weight: 400;
+      font-size: 0.95rem;
+      color: var(--gold);
+    }
+
+    .names p { color: var(--ink-soft); }
+
+    /* adore cards */
+    .cards {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: 1rem;
+    }
+
+    .cards li {
+      background: #fff;
+      border-radius: 1.1rem;
+      padding: 1.6rem 1.4rem 1.5rem;
+      box-shadow: 0 1px 0 rgba(58, 29, 36, 0.05), 0 12px 30px rgba(58, 29, 36, 0.07);
+      transition: transform 0.3s ease;
+    }
+
+    .cards li:nth-child(odd) { transform: rotate(-0.8deg); }
+    .cards li:nth-child(even) { transform: rotate(0.8deg); }
+    .cards li:hover { transform: rotate(0) translateY(-3px); }
+
+    .cards .num {
+      font-family: "Caveat", cursive;
+      font-size: 1.6rem;
+      color: var(--rose);
+      line-height: 1;
+    }
+
+    .cards h3 {
+      font-weight: 500;
+      font-size: 1.2rem;
+      margin: 0.35rem 0 0.4rem;
+    }
+
+    .cards p { color: var(--ink-soft); font-size: 0.98rem; }
+
+    /* like meter */
+    .meter-box {
+      background: var(--paper-2);
+      border-radius: 1.5rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .meter-box label {
+      display: block;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 1.25rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--rose);
+      height: 2rem;
+      cursor: pointer;
+    }
+
+    #like-label {
+      font-size: clamp(1.7rem, 6vw, 2.2rem);
+      color: var(--rose);
+      min-height: 3rem;
+      margin-top: 0.75rem;
+      transition: transform 0.3s ease;
+    }
+
+    #like-label.max { transform: scale(1.12); }
+
+    /* ending */
+    .end {
+      text-align: center;
+      padding: 6rem 0 2rem;
+    }
+
+    .end .big {
+      font-size: clamp(2.4rem, 9vw, 3.6rem);
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .end .sign {
+      margin-top: 1.5rem;
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    /* reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* music pill */
+    .player {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(58, 29, 36, 0.1);
+      border-radius: 999px;
+      padding: 0.55rem 1rem 0.55rem 0.6rem;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(58, 29, 36, 0.12);
+    }
+
+    .player[hidden] { display: none; }
+
+    .player .disc {
+      width: 1.9rem;
+      height: 1.9rem;
+      border-radius: 50%;
+      background: conic-gradient(var(--rose), var(--gold), var(--rose));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 0.7rem;
+    }
+
+    .player.playing .disc { animation: spin 3s linear infinite; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 480px) {
+      .names li { grid-template-columns: 1fr; gap: 0.2rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .card, h1 { animation: none; }
-      .message, #nick { transition-duration: 0.2s; }
+      html { scroll-behavior: auto; }
+      .cover::after, .petal, .player.playing .disc { animation: none; }
+      .petal { display: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
 </head>
 <body>
-  <div class="vignette" aria-hidden="true"></div>
+  <!-- shortcut: needs ordinary.mp3 next to this file; without it the player just hides -->
+  <audio id="song" src="ordinary.mp3" loop preload="none"></audio>
 
-  <div class="overlay">
-    <div class="card">
-      <p class="eyebrow">just for you</p>
-      <h1>Besawit</h1>
-      <p class="nick">my <span id="nick">Beziye</span></p>
-      <p class="sub">
-        I wrote this in code because some feelings deserve more than a text.
-      </p>
+  <header class="cover" id="cover">
+    <p class="kicker">a small website for one person</p>
+    <p class="for hand">for</p>
+    <h1>Besawit<span>.</span></h1>
+    <p class="lede">I started writing down the things I adore about you. It got a little long, so I made it a website.</p>
+    <button type="button" class="open" id="open">Open it ✿</button>
+    <p class="sound">turn your sound on — there's a song ♪</p>
+  </header>
 
-      <div class="names" role="group" aria-label="What I call you">
-        <button type="button" class="chip" aria-pressed="false" data-note="The name I say when I'm smiling for no reason.">Beziye</button>
-        <button type="button" class="chip" aria-pressed="false" data-note="My honey — because you make everything sweeter.">Mare<span class="am" lang="am">ማሬ</span></button>
-        <button type="button" class="chip" aria-pressed="false" data-note="Mare, but softer. For the quiet moments only we know.">Marye<span class="am" lang="am">ማርዬ</span></button>
-        <button type="button" class="chip" aria-pressed="false" data-note="Because you care for me the way no one else ever has.">Enatye<span class="am" lang="am">እናትዬ</span></button>
-        <button type="button" class="chip" aria-pressed="false" data-note="Because you take care of everyone — so let me take care of you.">Mommy</button>
+  <main id="letter">
+    <section class="block">
+      <h2 class="reveal">Every name I have for you</h2>
+      <p class="note hand reveal">one person, six names, all of them mine to say</p>
+      <ul class="names">
+        <li class="reveal"><b>Besawit</b><p>Your real name. Beautiful — but somehow never enough on its own.</p></li>
+        <li class="reveal"><b>Beziye</b><p>The one I say when I'm smiling at my phone for no reason.</p></li>
+        <li class="reveal"><b>Mare <span class="am" lang="am">ማሬ</span></b><p>My honey. Because you make everything sweeter just by being in it.</p></li>
+        <li class="reveal"><b>Marye <span class="am" lang="am">ማርዬ</span></b><p>Mare, but softer. Saved for the quiet moments.</p></li>
+        <li class="reveal"><b>Enatye <span class="am" lang="am">እናትዬ</span></b><p>Because you care for people the way no one else does.</p></li>
+        <li class="reveal"><b>Mommy</b><p>Because you look after everyone — and someone should look after you too.</p></li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2 class="reveal">Things I adore about you</h2>
+      <p class="note hand reveal">in no particular order, because I couldn't pick</p>
+      <ol class="cards">
+        <li class="reveal"><span class="num">01</span><h3>Your laugh</h3><p>My favorite sound. I will say embarrassing things just to hear it again.</p></li>
+        <li class="reveal"><span class="num">02</span><h3>Your mind</h3><p>Future doctor. You study things that make my head spin, and you make it look easy.</p></li>
+        <li class="reveal"><span class="num">03</span><h3>Your heart</h3><p>The way you take care of everyone around you. That's where "Enatye" came from.</p></li>
+        <li class="reveal"><span class="num">04</span><h3>Your messages</h3><p>One text from you and my whole day changes direction.</p></li>
+        <li class="reveal"><span class="num">05</span><h3>Your strength</h3><p>You keep going on the hard days. I notice. I always notice.</p></li>
+        <li class="reveal"><span class="num">06</span><h3>Just you</h3><p>Even the most ordinary moment turns into something worth keeping when it's with you.</p></li>
+      </ol>
+    </section>
+
+    <section class="block">
+      <h2 class="reveal">So… how much do I like you?</h2>
+      <p class="note hand reveal">slide it and see</p>
+      <div class="meter-box reveal">
+        <label for="like">how much I like Beziye</label>
+        <input type="range" id="like" min="0" max="100" value="8" />
+        <p id="like-label" class="hand" aria-live="polite">a little… keep going →</p>
       </div>
-      <p class="name-note" id="name-note" aria-live="polite">tap a name — each one means something</p>
+    </section>
 
-      <div class="actions">
-        <button type="button" class="btn" id="btn-love">Open your surprise</button>
-        <a class="btn btn-ghost" href="tel:+251948841970" id="call-link" hidden>Call me · +251 948 841 970</a>
-      </div>
+    <section class="end">
+      <p class="big hand reveal">Nothing about you is ordinary, Mare.</p>
+      <p class="sign reveal">— from the one who keeps finding new things to adore about you</p>
+    </section>
+  </main>
 
-      <div class="message" id="message" aria-live="polite">
-        <p id="msg-text"></p>
-        <p class="sign" id="msg-sign"></p>
-      </div>
+  <button type="button" class="player" id="player" hidden aria-label="Pause the song">
+    <span class="disc" aria-hidden="true">♪</span>
+    <span>Ordinary</span>
+  </button>
 
-      <p class="hint" id="hint">move your mouse — the hearts follow you</p>
-    </div>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script>
-    const MESSAGES = [
-      { text: "You are my favorite person, Besawit — future doctor and all.", sign: "always yours" },
-      { text: "I'm proud of you on the hard days, Beziye, not just the wins.", sign: "your biggest fan" },
-      { text: "Distance is temporary, Marye. You are not.", sign: "missing you" },
-      { text: "I love you, Mare. However the day went — I'm here.", sign: "forever" }
+    const song = document.getElementById("song");
+    const player = document.getElementById("player");
+    const cover = document.getElementById("cover");
+
+    // petals on the cover
+    for (let i = 0; i < 16; i++) {
+      const p = document.createElement("span");
+      p.className = "petal";
+      p.style.left = Math.random() * 100 + "%";
+      p.style.setProperty("--drift", (Math.random() * 160 - 80) + "px");
+      p.style.animationDuration = 7 + Math.random() * 7 + "s";
+      p.style.animationDelay = -Math.random() * 14 + "s";
+      p.style.transform = `scale(${0.6 + Math.random() * 0.7})`;
+      cover.appendChild(p);
+    }
+
+    function setPlaying(on) {
+      player.classList.toggle("playing", on);
+      player.setAttribute("aria-label", on ? "Pause the song" : "Play the song");
+    }
+
+    function playSong() {
+      song.play().then(() => {
+        player.hidden = false;
+        setPlaying(true);
+      }).catch(() => {}); // no ordinary.mp3 yet (or blocked): page still works, just silent
+    }
+
+    document.getElementById("open").addEventListener("click", () => {
+      playSong();
+      document.getElementById("letter").scrollIntoView();
+    });
+
+    player.addEventListener("click", () => {
+      if (song.paused) playSong();
+      else { song.pause(); setPlaying(false); }
+    });
+
+    // reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+    // like meter
+    const LEVELS = [
+      [0, "a little… keep going →"],
+      [20, "okay, a lot"],
+      [45, "more than I let on"],
+      [70, "more than I know how to say"],
+      [90, "almost at the end…"],
+      [100, "too much for a slider, Beziye ✿"]
     ];
-    const NICKS = ["Beziye", "Mare", "Marye", "Enatye", "Mommy"];
-
-    let clickCount = 0;
-
-    const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x0a0508, 0.028);
-
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.z = 30;
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    document.body.appendChild(renderer.domElement);
-
-    const hearts = [];
-    const palette = [0xff4d6d, 0xff758f, 0xff8fa3, 0xc9184a, 0xffb3c6];
-
-    const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
-
-    function heartShape() {
-      const shape = new THREE.Shape();
-      shape.moveTo(0, 0);
-      shape.bezierCurveTo(0, 0, -1, -1, -2, 0);
-      shape.bezierCurveTo(-4, 2, -2, 5, 0, 7);
-      shape.bezierCurveTo(2, 5, 4, 2, 2, 0);
-      shape.bezierCurveTo(1, -1, 0, 0, 0, 0);
-      return shape;
-    }
-
-    const baseGeometry = new THREE.ShapeGeometry(heartShape());
-
-    function createHeart(burst = false) {
-      const material = new THREE.MeshBasicMaterial({
-        color: palette[Math.floor(Math.random() * palette.length)],
-        side: THREE.DoubleSide,
-        transparent: true,
-        opacity: 0.55 + Math.random() * 0.45
-      });
-
-      const heart = new THREE.Mesh(baseGeometry, material);
-
-      if (burst) {
-        heart.position.set(
-          (Math.random() - 0.5) * 8,
-          (Math.random() - 0.5) * 6,
-          (Math.random() - 0.5) * 4
-        );
-        heart.userData.vx = (Math.random() - 0.5) * 0.4;
-        heart.userData.vy = Math.random() * 0.3 + 0.1;
-        heart.userData.vz = (Math.random() - 0.5) * 0.2;
-        heart.userData.burst = true;
-        heart.userData.life = 120;
-      } else {
-        heart.position.set(
-          (Math.random() - 0.5) * 60,
-          (Math.random() - 0.5) * 60,
-          (Math.random() - 0.5) * 40
-        );
-        heart.userData.speed = 0.008 + Math.random() * 0.02;
-        heart.userData.spin = (Math.random() - 0.5) * 0.02;
-        heart.userData.drift = (Math.random() - 0.5) * 0.008;
-      }
-
-      const scale = burst ? Math.random() * 0.35 + 0.15 : Math.random() * 0.5 + 0.15;
-      heart.scale.set(scale, scale, scale);
-      heart.rotation.z = Math.random() * Math.PI * 2;
-
-      scene.add(heart);
-      hearts.push(heart);
-      return heart;
-    }
-
-    for (let i = 0; i < 180; i++) createHeart();
-
-    const clock = new THREE.Clock();
-
-    function animate() {
-      requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
-
-      mouse.targetX += (mouse.x - mouse.targetX) * 0.04;
-      mouse.targetY += (mouse.y - mouse.targetY) * 0.04;
-
-      camera.position.x = mouse.targetX * 4;
-      camera.position.y = mouse.targetY * 3;
-      camera.lookAt(0, 0, 0);
-
-      hearts.forEach((heart) => {
-        if (heart.userData.burst) {
-          heart.position.x += heart.userData.vx;
-          heart.position.y += heart.userData.vy;
-          heart.position.z += heart.userData.vz;
-          heart.userData.vy -= 0.002;
-          heart.userData.life--;
-          heart.material.opacity = Math.max(0, heart.userData.life / 120) * 0.9;
-          if (heart.userData.life <= 0) {
-            scene.remove(heart);
-            const i = hearts.indexOf(heart);
-            if (i > -1) hearts.splice(i, 1);
-          }
-        } else {
-          heart.rotation.z += heart.userData.spin;
-          heart.position.y += heart.userData.speed;
-          heart.position.x += heart.userData.drift + Math.sin(t + heart.id) * 0.003;
-
-          if (heart.position.y > 38) {
-            heart.position.y = -38;
-            heart.position.x = (Math.random() - 0.5) * 60;
-          }
-        }
-      });
-
-      renderer.render(scene, camera);
-    }
-
-    animate();
-
-    window.addEventListener("resize", () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
-    window.addEventListener("mousemove", (e) => {
-      mouse.x = (e.clientX / window.innerWidth - 0.5) * 2;
-      mouse.y = -(e.clientY / window.innerHeight - 0.5) * 2;
-    });
-
-    window.addEventListener("touchmove", (e) => {
-      if (e.touches[0]) {
-        mouse.x = (e.touches[0].clientX / window.innerWidth - 0.5) * 2;
-        mouse.y = -(e.touches[0].clientY / window.innerHeight - 0.5) * 2;
-      }
-    }, { passive: true });
-
-    const btn = document.getElementById("btn-love");
-    const messageEl = document.getElementById("message");
-    const msgText = document.getElementById("msg-text");
-    const msgSign = document.getElementById("msg-sign");
-    const callLink = document.getElementById("call-link");
-    const hint = document.getElementById("hint");
-
-    function showLove() {
-      const msg = MESSAGES[Math.min(clickCount, MESSAGES.length - 1)];
-      msgText.textContent = msg.text;
-      msgSign.textContent = "— " + msg.sign;
-      messageEl.classList.add("show");
-
-      for (let i = 0; i < 40; i++) createHeart(true);
-
-      clickCount++;
-
-      if (clickCount === 2) {
-        callLink.hidden = false;
-      }
-
-      if (clickCount >= MESSAGES.length) {
-        btn.textContent = "♥";
-        btn.disabled = true;
-        hint.textContent = "come back whenever you need this";
-      } else {
-        btn.textContent = "Again";
-      }
-    }
-
-    btn.addEventListener("click", showLove);
-
-    const nickEl = document.getElementById("nick");
-    let nickIndex = 0;
-    setInterval(() => {
-      nickEl.classList.add("out");
-      setTimeout(() => {
-        nickIndex = (nickIndex + 1) % NICKS.length;
-        nickEl.textContent = NICKS[nickIndex];
-        nickEl.classList.remove("out");
-      }, 500);
-    }, 2600);
-
-    const noteEl = document.getElementById("name-note");
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === chip));
-        noteEl.textContent = chip.dataset.note;
-        for (let i = 0; i < 15; i++) createHeart(true);
-      });
+    const like = document.getElementById("like");
+    const likeLabel = document.getElementById("like-label");
+    like.addEventListener("input", () => {
+      const v = Number(like.value);
+      likeLabel.textContent = LEVELS.filter(([min]) => v >= min).pop()[1];
+      likeLabel.classList.toggle("max", v === 100);
     });
   </script>
 </body>
