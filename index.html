@@ -378,6 +378,61 @@
       margin-top: 1.5rem;
     }
 
+    /* voice message */
+    .voice {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #fff;
+      border-radius: 999px;
+      padding: 0.75rem 1.25rem 0.75rem 0.75rem;
+      box-shadow: 0 12px 30px rgba(58, 29, 36, 0.1);
+    }
+
+    .voice-btn {
+      flex: none;
+      width: 3.5rem;
+      height: 3.5rem;
+      border: none;
+      border-radius: 50%;
+      background: var(--rose);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(200, 71, 93, 0.35);
+    }
+
+    .voice-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+    .wave {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 2.5rem;
+    }
+
+    .wave i {
+      flex: 1;
+      height: var(--h);
+      border-radius: 2px;
+      background: var(--blush);
+      transition: background 0.2s ease;
+    }
+
+    .wave i.on { background: var(--rose); }
+
+    .voice.playing .wave i { animation: talk 0.9s ease-in-out infinite alternate; }
+
+    @keyframes talk { to { transform: scaleY(0.45); } }
+
+    .voice-time {
+      flex: none;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
     /* like meter */
     .meter-box {
       background: var(--paper-2);
@@ -515,7 +570,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .cover::after, .petal, .player.playing .disc { animation: none; }
+      .cover::after, .petal, .player.playing .disc, .voice.playing .wave i { animation: none; }
       .petal, .rain { display: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
@@ -588,6 +643,21 @@
         <input type="range" id="like" min="0" max="100" value="8" />
         <p id="like-label" class="hand" aria-live="polite">a little… keep going →</p>
       </div>
+    </section>
+
+    <!-- shows itself only once voice.mp3 or voice.m4a is next to this file -->
+    <section class="block" id="voice-section" hidden>
+      <h2 class="reveal">Something I wanted you to hear</h2>
+      <p class="note hand reveal">press play — it's me</p>
+      <div class="voice reveal" id="voice-box">
+        <button type="button" class="voice-btn" id="voice-btn" aria-label="Play my voice message">▶</button>
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <span class="voice-time" id="voice-time">0:00</span>
+      </div>
+      <audio id="voice" preload="metadata">
+        <source src="voice.mp3" type="audio/mpeg" />
+        <source src="voice.m4a" type="audio/mp4" />
+      </audio>
     </section>
 
     <section class="end">
@@ -700,6 +770,50 @@
         chocNote.textContent = CHOC_NOTES[bites++];
       });
     });
+
+    // voice message
+    const voice = document.getElementById("voice");
+    const voiceBox = document.getElementById("voice-box");
+    const voiceBtn = document.getElementById("voice-btn");
+    const voiceTime = document.getElementById("voice-time");
+    const wave = document.getElementById("wave");
+    for (let i = 0; i < 28; i++) {
+      const b = document.createElement("i");
+      b.style.setProperty("--h", 25 + Math.abs(Math.sin(i * 1.7) * 60 + Math.sin(i * 0.6) * 15) + "%");
+      b.style.animationDelay = -(i % 7) * 0.13 + "s";
+      wave.appendChild(b);
+    }
+    const bars = [...wave.children];
+    const fmt = (t) => isFinite(t) ? Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0") : "";
+    let songWasPlaying = false;
+
+    function showVoice() {
+      document.getElementById("voice-section").hidden = false;
+      voiceTime.textContent = fmt(voice.duration);
+    }
+    voice.addEventListener("loadedmetadata", showVoice);
+    if (voice.readyState >= 1) showVoice(); // it may have loaded before this script ran
+    voiceBtn.addEventListener("click", () => (voice.paused ? voice.play() : voice.pause()));
+    // the song steps aside while she listens, then comes back
+    voice.addEventListener("play", () => {
+      songWasPlaying = !song.paused;
+      song.pause();
+      voiceBox.classList.add("playing");
+      voiceBtn.textContent = "❚❚";
+      voiceBtn.setAttribute("aria-label", "Pause my voice message");
+    });
+    voice.addEventListener("pause", () => {
+      voiceBox.classList.remove("playing");
+      voiceBtn.textContent = "▶";
+      voiceBtn.setAttribute("aria-label", "Play my voice message");
+    });
+    voice.addEventListener("ended", () => { if (songWasPlaying) playSong(); });
+    voice.addEventListener("timeupdate", () => {
+      const f = voice.currentTime / voice.duration;
+      bars.forEach((b, i) => b.classList.toggle("on", i < f * bars.length));
+      voiceTime.textContent = fmt(voice.currentTime) + " / " + fmt(voice.duration);
+    });
+    song.addEventListener("play", () => voice.pause());
 
     // like meter
     const LEVELS = [
