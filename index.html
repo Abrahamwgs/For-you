@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0a0508" />
-  <title>For Mare</title>
+  <title>For Besawit ♥</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Outfit:wght@300;400;500&family=Noto+Serif+Ethiopic:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after {
       margin: 0;
@@ -43,12 +43,12 @@
       inset: 0;
       z-index: 3;
       display: flex;
-      align-items: center;
-      justify-content: center;
       padding: 1.5rem;
+      overflow-y: auto;
     }
 
     .card {
+      margin: auto; /* centers, but stays scrollable on short phones */
       text-align: center;
       max-width: 420px;
       width: 100%;
@@ -82,7 +82,7 @@
       font-size: clamp(2.4rem, 8vw, 3.2rem);
       font-weight: 500;
       line-height: 1.15;
-      margin-bottom: 1rem;
+      margin-bottom: 0.35rem;
       background: linear-gradient(135deg, #fff 0%, #ffb3c6 50%, #ff6b8a 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -93,6 +93,68 @@
     @keyframes titleGlow {
       from { filter: drop-shadow(0 0 12px rgba(255, 107, 138, 0.3)); }
       to { filter: drop-shadow(0 0 22px rgba(255, 107, 138, 0.55)); }
+    }
+
+    .nick {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: rgba(255, 200, 215, 0.9);
+      margin-bottom: 1.1rem;
+    }
+
+    #nick {
+      display: inline-block;
+      color: #ff8fa3;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    #nick.out {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+
+    .names {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .chip {
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: rgba(255, 225, 232, 0.9);
+      background: rgba(255, 77, 109, 0.08);
+      border: 1px solid rgba(255, 150, 170, 0.3);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .chip:hover, .chip[aria-pressed="true"] {
+      background: rgba(255, 77, 109, 0.25);
+      border-color: rgba(255, 150, 170, 0.7);
+      transform: translateY(-1px);
+    }
+
+    .chip .am {
+      font-family: "Noto Serif Ethiopic", serif;
+      opacity: 0.75;
+      margin-left: 0.3rem;
+    }
+
+    .name-note {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: rgba(255, 220, 230, 0.85);
+      min-height: 3.2rem;
+      margin-bottom: 1.25rem;
+      transition: opacity 0.4s ease;
     }
 
     .sub {
@@ -211,7 +273,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .card, h1 { animation: none; }
-      .message { transition-duration: 0.2s; }
+      .message, #nick { transition-duration: 0.2s; }
     }
   </style>
 </head>
@@ -221,10 +283,20 @@
   <div class="overlay">
     <div class="card">
       <p class="eyebrow">just for you</p>
-      <h1>Hey, Mare</h1>
+      <h1>Besawit</h1>
+      <p class="nick">my <span id="nick">Beziye</span></p>
       <p class="sub">
         I wrote this in code because some feelings deserve more than a text.
       </p>
+
+      <div class="names" role="group" aria-label="What I call you">
+        <button type="button" class="chip" aria-pressed="false" data-note="The name I say when I'm smiling for no reason.">Beziye</button>
+        <button type="button" class="chip" aria-pressed="false" data-note="My honey — because you make everything sweeter.">Mare<span class="am" lang="am">ማሬ</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-note="Mare, but softer. For the quiet moments only we know.">Marye<span class="am" lang="am">ማርዬ</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-note="Because you care for me the way no one else ever has.">Enatye<span class="am" lang="am">እናትዬ</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-note="Because you take care of everyone — so let me take care of you.">Mommy</button>
+      </div>
+      <p class="name-note" id="name-note" aria-live="polite">tap a name — each one means something</p>
 
       <div class="actions">
         <button type="button" class="btn" id="btn-love">Open your surprise</button>
@@ -243,11 +315,12 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script>
     const MESSAGES = [
-      { text: "You are my favorite person — future doctor and all.", sign: "always yours" },
-      { text: "I'm proud of you on the hard days, not just the wins.", sign: "your biggest fan" },
-      { text: "Distance is temporary. You are not.", sign: "missing you" },
+      { text: "You are my favorite person, Besawit — future doctor and all.", sign: "always yours" },
+      { text: "I'm proud of you on the hard days, Beziye, not just the wins.", sign: "your biggest fan" },
+      { text: "Distance is temporary, Marye. You are not.", sign: "missing you" },
       { text: "I love you, Mare. However the day went — I'm here.", sign: "forever" }
     ];
+    const NICKS = ["Beziye", "Mare", "Marye", "Enatye", "Mommy"];
 
     let clickCount = 0;
 
@@ -414,6 +487,26 @@
     }
 
     btn.addEventListener("click", showLove);
+
+    const nickEl = document.getElementById("nick");
+    let nickIndex = 0;
+    setInterval(() => {
+      nickEl.classList.add("out");
+      setTimeout(() => {
+        nickIndex = (nickIndex + 1) % NICKS.length;
+        nickEl.textContent = NICKS[nickIndex];
+        nickEl.classList.remove("out");
+      }, 500);
+    }, 2600);
+
+    const noteEl = document.getElementById("name-note");
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === chip));
+        noteEl.textContent = chip.dataset.note;
+        for (let i = 0; i < 15; i++) createHeart(true);
+      });
+    });
   </script>
 </body>
 </html>
